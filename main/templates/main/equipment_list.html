@@ -1,0 +1,45 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<h2>Equipment List</h2>
+
+<h2>Dashboard Analytics</h2>
+
+<ul>
+    <li>Total Equipment: <b>{{ analytics.total }}</b></li>
+    <li>Average Flowrate: <b>{{ analytics.avg_flowrate|floatformat:2 }}</b></li>
+    <li>Average Pressure: <b>{{ analytics.avg_pressure|floatformat:2 }}</b></li>
+    <li>Average Temperature: <b>{{ analytics.avg_temperature|floatformat:2 }}</b></li>
+</ul>
+
+<hr>
+
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Flowrate</th>
+        <th>Pressure</th>
+        <th>Temperature</th>
+        <th>Added On</th>
+    </tr>
+
+    {% for item in equipment %}
+    <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.equipment_type }}</td>
+        <td>{{ item.flowrate }}</td>
+        <td>{{ item.pressure }}</td>
+        <td>{{ item.temperature }}</td>
+        <td>{{ item.uploaded_at|date:"d M Y H:i" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No equipment found</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
